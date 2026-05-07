@@ -32,8 +32,11 @@ export default function RootLayout({
           <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6">
             <div className="grid gap-10 md:grid-cols-12">
               <div className="md:col-span-5">
-                <Link href="/" className="flex items-center gap-2 text-xl font-semibold text-white">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#ffc14d] to-[#ffaa17] text-[#0f172a] shadow-[0_6px_16px_-6px_rgba(255,170,23,0.7)]">
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 text-xl font-semibold text-white"
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-linear-to-br from-[#ffc14d] to-[#ffaa17] text-[#0f172a] shadow-[0_6px_16px_-6px_rgba(255,170,23,0.7)]">
                     <span className="font-bold">X</span>
                   </span>
                   <span>
