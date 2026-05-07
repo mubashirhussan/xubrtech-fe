@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import Header from "./_components/Header";
 
 export const metadata: Metadata = {
   title: "XubrTech | Premium Software Development Partner",
@@ -23,38 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[--color-night]">
-        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0f172a]/85 backdrop-blur-xl">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 md:px-6">
-            <Link
-              href="/"
-              className="group flex items-center gap-2 text-lg font-semibold tracking-tight text-white"
-            >
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#ffc14d] to-[#ffaa17] text-[#0f172a] shadow-[0_6px_16px_-6px_rgba(255,170,23,0.7)]">
-                <span className="text-sm font-bold">X</span>
-              </span>
-              <span>
-                Xubr<span className="text-[#ffaa17]">Tech</span>
-              </span>
-            </Link>
-
-            <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="relative transition hover:text-white"
-                >
-                  <span>{link.label}</span>
-                  <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-[#ffaa17] transition-all duration-300 group-hover:w-full hover:w-full" />
-                </Link>
-              ))}
-            </nav>
-
-            <Link href="/contact" className="btn-gold !py-2 !px-4 text-sm">
-              Book Call
-            </Link>
-          </div>
-        </header>
+        <Header />
 
         {children}
 
