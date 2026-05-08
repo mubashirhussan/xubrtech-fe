@@ -84,7 +84,7 @@ export default function RootLayout({
                       href="mailto:hello@xubrtech.com"
                       className="text-slate-300 transition hover:text-white"
                     >
-                      hello@xubrtech.com
+                      xubrtech@gmail.com
                     </a>
                   </li>
                   <li>
@@ -92,7 +92,7 @@ export default function RootLayout({
                       href="tel:+15559324470"
                       className="text-slate-300 transition hover:text-white"
                     >
-                      +1 (555) 932-4470
+                      +92 (316) 0140154
                     </a>
                   </li>
                   <li className="text-slate-400">
