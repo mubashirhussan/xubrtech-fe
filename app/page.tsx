@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { caseStudies } from "./portfolio/_data";
+
+import {
+  formatPortfolioTags,
+  getPortfolioList,
+  portfolioTeaser,
+} from "@/sanity/portfolio";
 
 const services = [
   {
@@ -49,13 +54,6 @@ const testimonials = [
   },
 ];
 
-const projects = caseStudies.slice(0, 3).map((cs) => ({
-  slug: cs.slug,
-  name: cs.name,
-  tag: cs.industry,
-  desc: cs.tagline,
-}));
-
 const stats = [
   { value: "50+", label: "Products shipped" },
   { value: "12", label: "Countries served" },
@@ -63,7 +61,15 @@ const stats = [
   { value: "4.9/5", label: "Avg. client rating" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const portfolios = await getPortfolioList();
+  const projects = portfolios.slice(0, 3).map((p) => ({
+    slug: p.slug,
+    name: p.title,
+    tag: formatPortfolioTags(p.tags),
+    desc: portfolioTeaser(p),
+  }));
+
   return (
     <main className="flex-1 bg-white text-slate-900">
       {/* HERO */}

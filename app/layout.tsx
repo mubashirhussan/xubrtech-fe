@@ -25,9 +25,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[--color-night]">
         <Header />
-
         {children}
-
         <footer className="bg-[#0b1224] text-slate-300">
           <div className="mx-auto w-full max-w-6xl px-4 py-14 md:px-6">
             <div className="grid gap-10 md:grid-cols-12">

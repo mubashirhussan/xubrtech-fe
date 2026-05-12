@@ -1,52 +1,10 @@
 import Link from "next/link";
 
-const serviceData = [
-  {
-    title: "Web Development",
-    description:
-      "Fast, secure, and conversion-focused web platforms tailored to your business model and customer journey.",
-    benefits:
-      "Launch faster, improve customer experience, and scale confidently with modern architecture.",
-    tech: "React · Next.js · .NET · Tailwind CSS · PostgreSQL · Azure · Vercel",
-  },
-  {
-    title: "Mobile App Development",
-    description:
-      "Intuitive cross-platform mobile apps that deliver smooth performance across iOS and Android with native-feeling UX.",
-    benefits:
-      "Reach more users, increase engagement, and streamline customer journeys on mobile.",
-    tech: "React Native · Flutter · Firebase · Node.js · .NET APIs",
-  },
-  {
-    title: "AI / ML Solutions",
-    description:
-      "From intelligent assistants to predictive analytics, we integrate AI features that solve real business problems.",
-    benefits:
-      "Automate repetitive work, make smarter decisions, and create next-generation product experiences.",
-    tech: "Python · OpenAI · Vector DBs · LangChain · ML pipelines",
-  },
-  {
-    title: "Custom Software Development",
-    description:
-      "Tailor-made systems that fit your workflows, operations, and growth plans — built to evolve with your business.",
-    benefits:
-      "Eliminate process bottlenecks, centralize data, and improve team productivity.",
-    tech: ".NET · Next.js · React · SQL Server · Cloud-native microservices",
-  },
-  {
-    title: "API Development & Integration",
-    description:
-      "Reliable APIs and connections between your tools, products, and third-party platforms — all in one ecosystem.",
-    benefits:
-      "Improve interoperability, reduce manual data transfer, and speed up product expansion.",
-    tech: "REST · GraphQL · OAuth2 · Webhook systems · API gateways",
-  },
-];
+import { formatTechnologies, getServices } from "@/sanity/services";
 
 const process = [
   {
-    step: "01",
-    title: "Discover",
+    step: "01",    title: "Discover",
     desc: "We map your goals, users, and constraints into a clear product brief.",
   },
   {
@@ -66,10 +24,11 @@ const process = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
+
   return (
-    <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
+    <main className="flex-1 bg-white text-slate-900">      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-24 md:px-6 md:py-28">
           <div className="max-w-3xl fade-up">
@@ -80,9 +39,8 @@ export default function ServicesPage() {
               <span className="text-gold-gradient">scale</span> — engineered end-to-end.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
-              End-to-end software services that help startups and businesses
-              move from concept to execution with speed, clarity, and
-              confidence.
+              End-to-end software services that help startups and businesses move from concept to
+              execution with speed, clarity, and confidence.
             </p>
           </div>
         </div>
@@ -92,45 +50,55 @@ export default function ServicesPage() {
       <section className="bg-[--color-mist]">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="grid gap-6">
-            {serviceData.map((service, idx) => (
-              <article
-                key={service.title}
-                className="card-light grid gap-6 p-7 md:grid-cols-12 md:p-8"
-              >
-                <div className="md:col-span-4">
-                  <span className="num-badge">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="mt-5 text-2xl font-semibold text-[--color-night]">
-                    {service.title}
-                  </h2>
-                </div>
-
-                <div className="md:col-span-8 space-y-4">
-                  <p className="leading-relaxed text-slate-600">
-                    {service.description}
-                  </p>
-
-                  <div className="rounded-xl border border-[#ffaa17]/25 bg-[#fff7e6]/60 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#c97f0a]">
-                      Business benefits
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                      {service.benefits}
-                    </p>
+            {services.length === 0 ? (
+              <p className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-600">
+                No services published yet. Add documents in Sanity Studio (type &quot;service&quot;).
+              </p>
+            ) : (
+              services.map((service, idx) => (
+                <article
+                  key={service._id}
+                  className="card-light grid gap-6 p-7 md:grid-cols-12 md:p-8"
+                >
+                  <div className="md:col-span-4">
+                    <span className="num-badge">
+                      {String(service.order ?? idx + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="mt-5 text-2xl font-semibold text-[--color-night]">
+                      {service.title ?? service.name ?? "Untitled"}
+                    </h2>
                   </div>
 
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-                      Technologies
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {service.tech}
-                    </p>
+                  <div className="md:col-span-8 space-y-4">
+                    {service.description ? (
+                      <p className="leading-relaxed text-slate-600">{service.description}</p>
+                    ) : null}
+
+                    {service.businessBenefits?.trim() ? (
+                      <div className="rounded-xl border border-[#ffaa17]/25 bg-[#fff7e6]/60 p-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#c97f0a]">
+                          Business benefits
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                          {service.businessBenefits}
+                        </p>
+                      </div>
+                    ) : null}
+
+                    {formatTechnologies(service.technologies) ? (
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                          Technologies
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                          {formatTechnologies(service.technologies)}
+                        </p>
+                      </div>
+                    ) : null}
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))
+            )}
           </div>
         </div>
       </section>
@@ -151,15 +119,9 @@ export default function ServicesPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-4">
             {process.map((item) => (
               <div key={item.step} className="card-night p-6">
-                <p className="text-sm font-semibold text-[#ffaa17]">
-                  {item.step}
-                </p>
-                <h3 className="mt-3 text-lg font-semibold text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  {item.desc}
-                </p>
+                <p className="text-sm font-semibold text-[#ffaa17]">{item.step}</p>
+                <h3 className="mt-3 text-lg font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.desc}</p>
               </div>
             ))}
           </div>
