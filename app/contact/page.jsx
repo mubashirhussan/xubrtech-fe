@@ -1,7 +1,6 @@
 export default function ContactPage() {
   return (
     <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto w-full max-w-5xl px-4 py-24 md:px-6 md:py-28">
           <div className="max-w-3xl fade-up">
@@ -18,10 +17,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FORM + INFO */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-20 md:grid-cols-12 md:px-6 md:py-24">
-          {/* FORM */}
           <form className="card-light space-y-5 p-7 md:col-span-7 md:p-8">
             <div>
               <span className="eyebrow-light">Project brief</span>
@@ -117,7 +114,6 @@ export default function ContactPage() {
             </p>
           </form>
 
-          {/* INFO */}
           <aside className="space-y-5 md:col-span-5">
             <div className="card-light p-6">
               <p className="text-xs uppercase tracking-[0.14em] text-[#c97f0a]">

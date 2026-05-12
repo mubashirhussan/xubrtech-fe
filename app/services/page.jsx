@@ -4,7 +4,8 @@ import { formatTechnologies, getServices } from "@/sanity/services";
 
 const process = [
   {
-    step: "01",    title: "Discover",
+    step: "01",
+    title: "Discover",
     desc: "We map your goals, users, and constraints into a clear product brief.",
   },
   {
@@ -28,14 +29,13 @@ export default async function ServicesPage() {
   const services = await getServices();
 
   return (
-    <main className="flex-1 bg-white text-slate-900">      {/* HERO */}
+    <main className="flex-1 bg-white text-slate-900">
       <section className="hero-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-24 md:px-6 md:py-28">
           <div className="max-w-3xl fade-up">
             <span className="eyebrow">Our services</span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
-              From{" "}
-              <span className="text-gold-gradient">idea</span> to{" "}
+              From <span className="text-gold-gradient">idea</span> to{" "}
               <span className="text-gold-gradient">scale</span> — engineered end-to-end.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
@@ -46,7 +46,6 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* SERVICES LIST */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="grid gap-6">
@@ -103,7 +102,6 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* PROCESS — dark */}
       <section className="section-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="text-center">
@@ -128,7 +126,6 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-4 py-20 md:flex-row md:items-center md:justify-between md:px-6 md:py-24">
           <div className="max-w-xl">

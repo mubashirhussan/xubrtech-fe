@@ -15,12 +15,10 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close menu when route changes
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // Lock body scroll while drawer is open
   useEffect(() => {
     if (open) {
       const previous = document.body.style.overflow;
@@ -31,17 +29,16 @@ export default function Header() {
     }
   }, [open]);
 
-  // Close on Escape
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) =>
+  const isActive = (href) =>
     pathname === href || (href !== "/" && pathname?.startsWith(href));
 
   return (
@@ -60,7 +57,6 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop nav */}
         <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
           {navLinks.map((link) => (
             <Link
@@ -81,7 +77,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* Desktop CTA */}
           <Link
             href="/contact"
             className="btn-gold hidden !py-2 !px-4 text-sm md:inline-flex"
@@ -89,7 +84,6 @@ export default function Header() {
             Book Call
           </Link>
 
-          {/* Mobile hamburger */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -120,13 +114,11 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
       <div
         id="mobile-menu"
         className={`md:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!open}
       >
-        {/* Backdrop */}
         <div
           onClick={() => setOpen(false)}
           className={`fixed inset-0 top-[65px] z-40 bg-[#0b1224]/70 backdrop-blur-sm transition-opacity duration-300 ${
@@ -134,7 +126,6 @@ export default function Header() {
           }`}
         />
 
-        {/* Panel */}
         <div
           className={`fixed inset-x-0 top-[65px] z-50 origin-top overflow-hidden border-b border-white/10 bg-[#0b1224] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out ${
             open

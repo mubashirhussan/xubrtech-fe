@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -11,21 +10,14 @@ import {
   portfolioOverviewBody,
   portfolioOverviewHeading,
   portfolioTeaser,
-  type PortfolioRelatedCard,
 } from "@/sanity/portfolio";
-
-type Params = Promise<{ slug: string }>;
 
 export async function generateStaticParams() {
   const slugs = await getPortfolioSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Params;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = await getPortfolioBySlug(slug);
   if (!study) {
@@ -37,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CaseStudyPage({ params }: { params: Params }) {
+export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
   const study = await getPortfolioBySlug(slug);
 
@@ -45,20 +37,16 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
     notFound();
   }
 
-  const cmsRelated = (study.relatedProjects ?? []).filter(
-    (r): r is PortfolioRelatedCard =>
-      Boolean(r?._id && r?.slug),
+  const cmsRelated = (study.relatedProjects ?? []).filter((r) =>
+    Boolean(r?._id && r?.slug),
   );
   const related =
-    cmsRelated.length > 0
-      ? cmsRelated
-      : await getRelatedPortfolios(slug, 2);
+    cmsRelated.length > 0 ? cmsRelated : await getRelatedPortfolios(slug, 2);
 
   const firstNameWord = study.title.split(/\s+/)[0] ?? "your";
 
   return (
     <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="fade-up">
@@ -119,7 +107,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </aside>
           </div>
 
-          {/* Metrics strip */}
           <div
             className={`mt-12 grid gap-4 ${
               study.stats.length <= 2
@@ -146,7 +133,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {/* OVERVIEW: Problem + Solution + Outcome */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="max-w-3xl">
@@ -185,7 +171,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {/* RELATED */}
       {related.length > 0 ? (
         <section className="bg-[--color-mist]">
           <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
@@ -224,7 +209,6 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </section>
       ) : null}
 
-      {/* CTA */}
       <section className="section-night">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-4 py-20 md:flex-row md:items-center md:justify-between md:px-6 md:py-24">
           <div className="max-w-xl">

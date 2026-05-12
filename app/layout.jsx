@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import Header from "./_components/Header";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "XubrTech | Premium Software Development Partner",
   description:
     "XubrTech engineers premium web, mobile, AI, and custom software for ambitious startups and growing businesses worldwide.",
@@ -16,11 +15,7 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[--color-night]">

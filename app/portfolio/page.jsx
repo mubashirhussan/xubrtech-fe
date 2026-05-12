@@ -1,23 +1,18 @@
 import Link from "next/link";
 
-import {
-  formatPortfolioTags,
-  getPortfolioList,
-} from "@/sanity/portfolio";
+import { formatPortfolioTags, getPortfolioList } from "@/sanity/portfolio";
 
 export default async function PortfolioPage() {
   const projects = await getPortfolioList();
 
   return (
     <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-24 md:px-6 md:py-28">
           <div className="max-w-3xl fade-up">
             <span className="eyebrow">Portfolio</span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
-              Real products. Real{" "}
-              <span className="text-gold-gradient">results</span>.
+              Real products. Real <span className="text-gold-gradient">results</span>.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
               A selection of recent work showing how we solve practical challenges and deliver measurable
@@ -27,7 +22,6 @@ export default async function PortfolioPage() {
         </div>
       </section>
 
-      {/* PROJECTS */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-20 md:px-6 md:py-24">
           {projects.length === 0 ? (
@@ -109,7 +103,6 @@ export default async function PortfolioPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="section-night">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-4 py-20 md:flex-row md:items-center md:justify-between md:px-6 md:py-24">
           <div className="max-w-xl">

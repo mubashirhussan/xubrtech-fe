@@ -72,13 +72,10 @@ export default async function Home() {
 
   return (
     <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-24 md:grid-cols-12 md:gap-10 md:px-6 md:py-32">
           <div className="md:col-span-7 space-y-7 fade-up">
-            <span className="eyebrow">
-              Premium Software Studio
-            </span>
+            <span className="eyebrow">Premium Software Studio</span>
             <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
               Engineering modern products with{" "}
               <span className="text-gold-gradient">precision</span> and{" "}
@@ -141,7 +138,6 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Stats strip */}
         <div className="relative border-t border-white/10 bg-white/[0.02]">
           <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-y-8 px-4 py-10 md:grid-cols-4 md:px-6">
             {stats.map((stat) => (
@@ -158,7 +154,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SERVICES */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -200,7 +195,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS — dark */}
       <section className="section-night">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="text-center">
@@ -248,7 +242,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* PORTFOLIO */}
       <section className="bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6 md:py-24">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -308,7 +301,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="section-night">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-4 py-20 md:flex-row md:items-center md:justify-between md:px-6 md:py-24">
           <div className="max-w-2xl">

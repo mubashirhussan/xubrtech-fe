@@ -1,26 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { getAboutPage } from "@/sanity/about";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata() {
   const about = await getAboutPage();
   if (!about) {
     return { title: "About | XubrTech" };
   }
   return {
-    title: `About | XubrTech`,
+    title: "About | XubrTech",
     description: about.heroDescription.slice(0, 160),
   };
 }
 
-function HeadlineWithHighlight({
-  headline,
-  highlight,
-}: {
-  headline: string;
-  highlight?: string | null;
-}) {
+function HeadlineWithHighlight({ headline, highlight }) {
   const h = highlight?.trim();
   if (!h) {
     return <>{headline}</>;
@@ -56,8 +49,8 @@ export default async function AboutPage() {
         <section className="hero-night">
           <div className="mx-auto w-full max-w-5xl px-4 py-24 md:px-6 md:py-28">
             <p className="text-slate-300">
-              About page content is not set up yet. Add an <strong className="text-white">aboutPage</strong>{" "}
-              document in Sanity Studio.
+              About page content is not set up yet. Add an{" "}
+              <strong className="text-white">aboutPage</strong> document in Sanity Studio.
             </p>
           </div>
         </section>
@@ -67,7 +60,6 @@ export default async function AboutPage() {
 
   return (
     <main className="flex-1 bg-white text-slate-900">
-      {/* HERO */}
       <section className="hero-night">
         <div className="mx-auto w-full max-w-5xl px-4 py-24 md:px-6 md:py-28">
           <div className="max-w-3xl fade-up">
@@ -85,7 +77,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* MISSION + VISION */}
       <section className="bg-[--color-mist]">
         <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-20 md:grid-cols-2 md:px-6 md:py-24">
           <article className="card-light p-7">
@@ -101,7 +92,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* EXPERTISE — dark */}
       <section className="section-night">
         <div className="mx-auto w-full max-w-5xl px-4 py-20 md:px-6 md:py-24">
           <div className="grid gap-12 md:grid-cols-12">
@@ -136,7 +126,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* WHY DIFFERENT */}
       <section className="bg-white">
         <div className="mx-auto w-full max-w-5xl px-4 py-20 md:px-6 md:py-24">
           <div className="max-w-2xl">
@@ -147,7 +136,10 @@ export default async function AboutPage() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {(about.principles ?? []).map((value) => (
-              <article key={value._key ?? `${value.order}-${value.title}`} className="card-light p-6">
+              <article
+                key={value._key ?? `${value.order}-${value.title}`}
+                className="card-light p-6"
+              >
                 <span className="num-badge">{String(value.order).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-lg font-semibold text-[--color-night]">{value.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{value.description}</p>
@@ -157,7 +149,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="section-night">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-8 px-4 py-20 md:flex-row md:items-center md:justify-between md:px-6 md:py-24">
           <div className="max-w-xl">
